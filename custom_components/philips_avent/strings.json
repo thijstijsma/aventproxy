@@ -66,7 +66,8 @@
           "aac_audio": "Sound for Home Assistant's own player (AAC)",
           "rtsp_auth": "Password on the RTSP streams",
           "cloud_fallback": "Cloud fallback",
-          "snapshot_interval": "Snapshot interval (minutes)"
+          "snapshot_interval": "Snapshot interval (minutes)",
+          "lan_hosts": "Monitor LAN address"
         },
         "data_description": {
           "bridge_host": "Where Home Assistant can reach the WebRTC bridge. Leave it as localhost when you use the add-on; set the container name or IP address if you run the bridge yourself, elsewhere.",
@@ -77,13 +78,15 @@
           "aac_audio": "Home Assistant asks the bridge for an AAC copy of the sound, which its own player (HLS) needs to play sound; other players, such as Frigate, get the streams as before. Needs the bridge 2026.12.0 or later (an older bridge ignores it); see \"Sound in Home Assistant's own player (AAC)\" in the README.",
           "rtsp_auth": "The bridge asks every RTSP client for a password, which Home Assistant makes and puts in the camera's stream URL. Needs the bridge 2026.12.0 or later (an older bridge ignores it); see \"Who can reach the RTSP stream\" in the README.",
           "cloud_fallback": "What a stream uses when it does not go over LAN streaming: WebRTC, the default, may send the video over the internet through Tuya's STUN and TURN servers; WebRTC over the LAN only keeps it on your network and connects only when the bridge and the camera share that network; None streams over the LAN only, without two-way audio and with no cloud contact from the bridge (the integration itself still uses the cloud). Needs the bridge 2026.12.0 or later (an older bridge ignores it); see Cloud fallback in the README.",
-          "snapshot_interval": "By default, every camera picture (a dashboard card, camera.snapshot) is pulled through the bridge, and each pull can start the monitor's stream for about half a minute (when none runs on the bridge), which can pause a playing lullaby. Set a number of minutes, such as 10, to pull a picture at most that often and show the last one in between: fewer stream starts, but a picture can be up to that old. With a number set, the picture comes from Home Assistant's stream while one runs. 0 (the default) pulls a new picture for every request."
+          "snapshot_interval": "By default, every camera picture (a dashboard card, camera.snapshot) is pulled through the bridge, and each pull can start the monitor's stream for about half a minute (when none runs on the bridge), which can pause a playing lullaby. Set a number of minutes, such as 10, to pull a picture at most that often and show the last one in between: fewer stream starts, but a picture can be up to that old. With a number set, the picture comes from Home Assistant's stream while one runs. 0 (the default) pulls a new picture for every request.",
+          "lan_hosts": "Optional. The monitor's IP address or host name on your network, for local control and LAN streaming when Home Assistant cannot find it by broadcast, for example because the monitor is on a separate VLAN. Give it a fixed address in your router first. Leave empty to find the monitor automatically. Only used when the account has one monitor."
         }
       }
     },
     "error": {
       "no_cloud_needs_lan": "Cloud fallback \"None\" streams over the LAN only: turn LAN streaming on, or pick another cloud fallback.",
-      "no_cloud_no_talkback": "Cloud fallback \"None\" has no two-way audio, which needs a cloud session: turn two-way audio off, or pick another cloud fallback."
+      "no_cloud_no_talkback": "Cloud fallback \"None\" has no two-way audio, which needs a cloud session: turn two-way audio off, or pick another cloud fallback.",
+      "invalid_lan_host": "Enter one bare IP address or host name, without spaces, commas, slashes or http://."
     }
   },
   "issues": {

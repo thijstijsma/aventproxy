@@ -66,7 +66,8 @@
           "aac_audio": "Son pour le lecteur de Home Assistant (AAC)",
           "rtsp_auth": "Mot de passe sur les flux RTSP",
           "cloud_fallback": "Repli cloud",
-          "snapshot_interval": "Intervalle des instantanés (minutes)"
+          "snapshot_interval": "Intervalle des instantanés (minutes)",
+          "lan_hosts": "Adresse LAN du moniteur"
         },
         "data_description": {
           "bridge_host": "Emplacement où Home Assistant peut joindre le pont WebRTC. Laissez localhost si vous utilisez l'add-on ; indiquez le nom du conteneur ou l'adresse IP si vous exécutez le pont ailleurs vous-même.",
@@ -77,13 +78,15 @@
           "aac_audio": "Home Assistant demande au pont une copie AAC du son, dont son propre lecteur (HLS) a besoin pour lire le son ; les autres lecteurs, comme Frigate, reçoivent les flux comme avant. Nécessite le pont 2026.12.0 ou plus récent (un pont plus ancien l'ignore) ; voir « Sound in Home Assistant's own player (AAC) » dans le README.",
           "rtsp_auth": "Le pont demande un mot de passe à chaque client RTSP, que Home Assistant crée et met dans l'URL du flux de la caméra. Nécessite le pont 2026.12.0 ou plus récent (un pont plus ancien l'ignore) ; voir « Who can reach the RTSP stream » dans le README.",
           "cloud_fallback": "Ce qu'un flux utilise lorsqu'il ne passe pas par le streaming sur le réseau local : WebRTC, la valeur par défaut, peut faire passer la vidéo par Internet via les serveurs STUN et TURN de Tuya ; WebRTC uniquement sur le réseau local la garde sur votre réseau et ne se connecte que si le pont et la caméra sont sur ce même réseau ; « Aucun » diffuse uniquement sur le réseau local, sans audio bidirectionnel et sans aucun contact du pont avec le cloud (l'intégration elle-même utilise toujours le cloud). Nécessite le pont 2026.12.0 ou plus récent (un pont plus ancien l'ignore) ; voir « Cloud fallback » dans le README.",
-          "snapshot_interval": "Par défaut, chaque image de la caméra (une carte de tableau de bord, camera.snapshot) est récupérée via le pont, et chaque récupération peut démarrer le flux du moniteur pendant environ une demi-minute (si aucun ne tourne sur le pont), ce qui peut mettre en pause une berceuse en cours. Indiquez un nombre de minutes, par exemple 10, pour récupérer au plus une image par intervalle et afficher la dernière entre-temps : moins de démarrages du flux, mais l'image peut dater d'autant de minutes. Si un nombre est indiqué, l'image vient du flux de Home Assistant tant qu'il tourne. 0 (valeur par défaut) récupère une nouvelle image à chaque demande."
+          "snapshot_interval": "Par défaut, chaque image de la caméra (une carte de tableau de bord, camera.snapshot) est récupérée via le pont, et chaque récupération peut démarrer le flux du moniteur pendant environ une demi-minute (si aucun ne tourne sur le pont), ce qui peut mettre en pause une berceuse en cours. Indiquez un nombre de minutes, par exemple 10, pour récupérer au plus une image par intervalle et afficher la dernière entre-temps : moins de démarrages du flux, mais l'image peut dater d'autant de minutes. Si un nombre est indiqué, l'image vient du flux de Home Assistant tant qu'il tourne. 0 (valeur par défaut) récupère une nouvelle image à chaque demande.",
+          "lan_hosts": "Facultatif. L'adresse IP ou le nom d'hôte du moniteur sur votre réseau, pour le contrôle local et le streaming LAN lorsque Home Assistant ne peut pas le trouver par diffusion, par exemple parce que le moniteur est sur un VLAN séparé. Attribuez-lui d'abord une adresse fixe dans votre routeur. Laissez vide pour trouver le moniteur automatiquement. Utilisé uniquement lorsque le compte a un seul moniteur."
         }
       }
     },
     "error": {
       "no_cloud_needs_lan": "Le repli cloud « Aucun » diffuse uniquement via le réseau local : activez le streaming sur le réseau local ou choisissez un autre repli cloud.",
-      "no_cloud_no_talkback": "Le repli cloud « Aucun » n'a pas d'audio bidirectionnel, qui passe par une session cloud : désactivez l'audio bidirectionnel ou choisissez un autre repli cloud."
+      "no_cloud_no_talkback": "Le repli cloud « Aucun » n'a pas d'audio bidirectionnel, qui passe par une session cloud : désactivez l'audio bidirectionnel ou choisissez un autre repli cloud.",
+      "invalid_lan_host": "Saisissez une seule adresse IP ou un nom d'hôte, sans espaces, virgules, barres obliques ni http://."
     }
   },
   "issues": {

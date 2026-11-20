@@ -215,6 +215,9 @@ DEFAULT_TALKBACK = False
 CONF_LAN_TALK = "lan_talk"
 DEFAULT_LAN_TALK = False
 CONF_LAN_STREAMING = "lan_streaming"
+# Fixed LAN address of the monitor. Unset means find it by Tuya broadcast, which
+# only works when Home Assistant and the monitor share a broadcast domain.
+CONF_LAN_HOSTS = "lan_hosts"
 DEFAULT_LAN_STREAMING = True
 # Minutes between snapshots taken through the bridge while Home Assistant's own
 # stream does not run. Such a snapshot starts the camera's stream when none
