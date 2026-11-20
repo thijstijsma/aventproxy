@@ -28,6 +28,7 @@ from .const import (
     CONF_COUNTRY_CODE,
     CONF_DEVICE_ID,
     CONF_ECODE,
+    CONF_LAN_HOSTS,
     CONF_LAN_STREAMING,
     CONF_LAN_TALK,
     CONF_PARTNER,
@@ -49,6 +50,7 @@ from .const import (
     options_error,
     rtsp_auth_options,
 )
+from .lan_policy import normalize_lan_host
 from .payload import strip_stored_password
 from .region import (
     COUNTRY_ROUTING,
@@ -423,13 +425,23 @@ class PhilipsAventOptionsFlowHandler(config_entries.OptionsFlow):
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None):
         """Manage the options."""
-        errors = {}
+        errors: dict[str, str] = {}
         if user_input is not None:
-            if not (error := options_error(user_input)):
-                return self.async_create_entry(
-                    title="", data=rtsp_auth_options(user_input, self.config_entry.options)
-                )
-            errors["base"] = error
+            user_input = dict(user_input)
+            try:
+                lan_host = normalize_lan_host(user_input.get(CONF_LAN_HOSTS))
+            except ValueError:
+                errors[CONF_LAN_HOSTS] = "invalid_lan_host"
+            else:
+                user_input.pop(CONF_LAN_HOSTS, None)
+                if lan_host:
+                    user_input[CONF_LAN_HOSTS] = lan_host
+            if not errors:
+                if not (error := options_error(user_input)):
+                    return self.async_create_entry(
+                        title="", data=rtsp_auth_options(user_input, self.config_entry.options)
+                    )
+                errors["base"] = error
 
         current_port = self.config_entry.options.get(
             CONF_BRIDGE_PORT, DEFAULT_BRIDGE_PORT
@@ -452,6 +464,11 @@ class PhilipsAventOptionsFlowHandler(config_entries.OptionsFlow):
         )
         current_rtsp_auth = self.config_entry.options.get(CONF_RTSP_AUTH, DEFAULT_RTSP_AUTH)
         current_aac_audio = self.config_entry.options.get(CONF_AAC_AUDIO, DEFAULT_AAC_AUDIO)
+        # A suggested value rather than a default, so clearing the field
+        # removes the address instead of the form filling the old one back in.
+        current_lan_host = self.config_entry.options.get(CONF_LAN_HOSTS, "")
+        if user_input is not None:
+            current_lan_host = user_input.get(CONF_LAN_HOSTS, "")
 
         return self.async_show_form(
             step_id="init",
@@ -473,6 +490,9 @@ class PhilipsAventOptionsFlowHandler(config_entries.OptionsFlow):
                     ),
                     vol.Optional(CONF_RTSP_AUTH, default=current_rtsp_auth): bool,
                     vol.Optional(CONF_AAC_AUDIO, default=current_aac_audio): bool,
+                    vol.Optional(
+                        CONF_LAN_HOSTS, description={"suggested_value": current_lan_host}
+                    ): str,
                 }
             ), user_input),
             errors=errors,
